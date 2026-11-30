@@ -136,6 +136,8 @@ nav:
       - Sauvegarde:
           - "Comprendre": transverse/concept-sauvegardes.md
           - "Mettre en pratique": transverse/tuto-proxmox-backup.md
+          - "Comprendre PRA et PCA": transverse/concept-pra-pca.md
+          - "Estimer son plan PRA/PCA": transverse/tuto-plan-sauvegarde-pra.md
       - Supervision:
           - "Comprendre": transverse/concept-supervision.md
           - "Avec Uptime Kuma": transverse/tuto-uptime-kuma.md
