@@ -78,6 +78,7 @@ La **rétention**, c'est combien de sauvegardes on garde (ex. 7 quotidiennes, 4 
 ## Pour aller plus loin
 
 - 🛠️ **[Sauvegarder et restaurer ses VM avec Proxmox](tuto-proxmox-backup.md)** : la mise en pratique (snapshot, vzdump, tâche planifiée, Proxmox Backup Server)
+- 🧠 [PRA et PCA](concept-pra-pca.md) : passer de la sauvegarde au plan de reprise
 - 🛠️ [Préparer une VM clonée depuis un template](../systeme/tuto-preparer-clone-vm.md)
 
 ??? quote "Sources"

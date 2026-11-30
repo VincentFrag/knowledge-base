@@ -96,3 +96,8 @@
 *[WAN]: Wide Area Network : réseau étendu reliant des sites
 *[WinRM]: PowerShell à distance (ports 5985/5986)
 *[YAML]: Format texte de configuration fondé sur l'indentation (Ansible, Docker Compose)
+*[PRA]: Plan de reprise d'activité : redémarrer après un sinistre
+*[PCA]: Plan de continuité d'activité : continuer à fonctionner pendant un incident
+*[BIA]: Business Impact Analysis : analyse de l'impact d'un arrêt
+*[DMIA]: Durée maximale d'interruption admissible (équivalent du RTO)
+*[PDMA]: Perte de données maximale admissible (équivalent du RPO)
