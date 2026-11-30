@@ -37,6 +37,9 @@ theme:
     - content.tabs.link
     - toc.follow
 
+extra_javascript:
+  - javascripts/calculateur-pra.js
+
 extra_css:
   - stylesheets/extra.css
 
@@ -138,6 +141,7 @@ nav:
           - "Mettre en pratique": transverse/tuto-proxmox-backup.md
           - "Comprendre PRA et PCA": transverse/concept-pra-pca.md
           - "Estimer son plan PRA/PCA": transverse/tuto-plan-sauvegarde-pra.md
+          - "Calculateur PRA": transverse/calculateur-pra.md
       - Supervision:
           - "Comprendre": transverse/concept-supervision.md
           - "Avec Uptime Kuma": transverse/tuto-uptime-kuma.md
