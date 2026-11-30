@@ -73,6 +73,16 @@ Windows Server, Active Directory, GPO, Linux, virtualisation, sauvegarde. Suis l
     - :material-book-open-variant: [Le partage de fichiers NFS](concept-nfs.md) <span class="kb-badge kb-bases">Bases</span>
     - :material-wrench-outline: [Partager un dossier en NFS](tuto-partage-nfs.md) <span class="kb-badge kb-inter">Intermédiaire</span>
 
+-   :material-numeric-7-circle-outline:{ .lg .middle } __Stockage et RAID__
+
+    ---
+
+    Combiner des disques pour tenir une panne : niveaux de RAID, mdadm, ZFS et Espaces de stockage.
+
+    - :material-book-open-variant: [Le RAID (niveaux 0, 1, 5, 6, 10)](concept-raid.md) <span class="kb-badge kb-bases">Bases</span>
+    - :material-wrench-outline: [Créer un RAID avec mdadm, ZFS et les Espaces de stockage](tuto-creer-raid.md) <span class="kb-badge kb-inter">Intermédiaire</span>
+    - :material-calculator-variant-outline: [Outil : quel niveau de RAID choisir ?](calculateur-raid.md) <span class="kb-badge kb-inter">Intermédiaire</span>
+
 -   :material-flask-outline:{ .lg .middle } __S'entraîner__
 
     ---

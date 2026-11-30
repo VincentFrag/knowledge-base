@@ -253,6 +253,9 @@ tags: [référence, glossaire, vocabulaire]
 
 ## M
 
+**mdadm** · 💾🖥️
+: Outil Linux qui crée et gère le RAID logiciel du noyau (`/dev/md0`). :material-arrow-right: [Créer un RAID](../systeme/tuto-creer-raid.md)
+
 **Masque de sous-réseau** · 🌐
 : Indique quelle partie de l'IP désigne le réseau et quelle partie désigne la machine (`255.255.255.0` = `/24`). :material-arrow-right: [Adressage IP](../reseau/concept-adressage-ip.md)
 
@@ -355,7 +358,13 @@ tags: [référence, glossaire, vocabulaire]
 ## R
 
 **RAID** · 💾
-: Combinaison de plusieurs disques pour la performance ou la tolérance aux pannes (RAID 1 = miroir, RAID 5 = parité). Un RAID n'est **pas** une sauvegarde.
+: Combinaison de plusieurs disques pour la performance ou la tolérance aux pannes (RAID 0 = bandes, 1 = miroir, 5/6 = parité, 10 = miroirs en bandes). Un RAID n'est **pas** une sauvegarde. :material-arrow-right: [Le RAID](../systeme/concept-raid.md)
+
+**RAIDZ** · 💾
+: Équivalent ZFS du RAID à parité : RAIDZ1 ≈ RAID 5, RAIDZ2 ≈ RAID 6, RAIDZ3 = 3 parités. :material-arrow-right: [Le RAID](../systeme/concept-raid.md)
+
+**Reconstruction** (*rebuild*, *resilver*) · 💾
+: Recopie des données sur le disque qui remplace un disque mort d'un RAID ; la grappe est fragile tant qu'elle n'est pas finie. :material-arrow-right: [Le RAID](../systeme/concept-raid.md)
 
 **RBAC** (*Role-Based Access Control*) · ☁️🔒
 : Droits accordés par rôle (Lecteur, Contributeur, Propriétaire), à un principal, sur une portée (abonnement, groupe, ressource). :material-arrow-right: [Identités et droits dans Azure](../cloud/concept-identite-azure.md)
@@ -479,6 +488,9 @@ tags: [référence, glossaire, vocabulaire]
 : Format texte de configuration fondé sur l'indentation (deux espaces, jamais de tabulation), utilisé par Ansible, Docker Compose et les pipelines CI. :material-arrow-right: [Ansible](../transverse/concept-ansible.md)
 
 ## Z
+
+**ZFS** · 💾
+: Système de fichiers et gestionnaire de volumes (OpenZFS) qui intègre le RAID (mirror, RAIDZ), les sommes de contrôle et les snapshots. Utilisé par Proxmox et TrueNAS. :material-arrow-right: [Le RAID](../systeme/concept-raid.md)
 
 **Zone DNS** · 🌐
 : Partie de l'espace de noms gérée par un serveur DNS, qui contient ses enregistrements (A, CNAME, MX…). :material-arrow-right: [Types d'enregistrements](memo-references-reseau.md#types-denregistrements-dns)
