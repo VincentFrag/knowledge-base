@@ -39,6 +39,7 @@ theme:
 
 extra_javascript:
   - javascripts/calculateur-pra.js
+  - javascripts/calculateur-pca.js
 
 extra_css:
   - stylesheets/extra.css
@@ -142,6 +143,7 @@ nav:
           - "Comprendre PRA et PCA": transverse/concept-pra-pca.md
           - "Estimer son plan PRA/PCA": transverse/tuto-plan-sauvegarde-pra.md
           - "Calculateur PRA": transverse/calculateur-pra.md
+          - "Calculateur PCA": transverse/calculateur-pca.md
       - Supervision:
           - "Comprendre": transverse/concept-supervision.md
           - "Avec Uptime Kuma": transverse/tuto-uptime-kuma.md

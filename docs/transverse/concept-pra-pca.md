@@ -69,6 +69,7 @@ On ne protège pas tout pareil : c'est ce qui rend le plan **finançable**.
 ## Pour aller plus loin
 
 - 🛠️ **[Estimer son plan de sauvegarde PRA/PCA](tuto-plan-sauvegarde-pra.md)** : la méthode pas à pas, avec calculs de volumétrie et de temps de restauration
+- 🧮 [Calculateur PRA](calculateur-pra.md) et [calculateur PCA](calculateur-pca.md)
 - 🧠 [Les sauvegardes et la règle 3-2-1](concept-sauvegardes.md)
 - 🛠️ [Sauvegarder et restaurer ses VM avec Proxmox](tuto-proxmox-backup.md)
 - 🧠 [La répartition de charge](../systeme/concept-repartition-charge.md) : une brique de continuité

@@ -29,6 +29,7 @@ Ce qui concerne toute l'infrastructure, quel que soit le système ou le réseau 
     - :material-book-open-variant: [Comprendre le PRA et le PCA](concept-pra-pca.md) <span class="kb-badge kb-inter">Intermédiaire</span>
     - :material-wrench-outline: [Estimer son plan de sauvegarde PRA/PCA](tuto-plan-sauvegarde-pra.md) <span class="kb-badge kb-inter">Intermédiaire</span>
     - :material-calculator-variant-outline: [Calculateur de plan de sauvegarde PRA](calculateur-pra.md) <span class="kb-badge kb-inter">Intermédiaire</span>
+    - :material-calculator-variant-outline: [Calculateur PCA : la redondance vaut-elle son prix ?](calculateur-pca.md) <span class="kb-badge kb-inter">Intermédiaire</span>
 
 -   :material-numeric-2-circle-outline:{ .lg .middle } __Supervision__
 

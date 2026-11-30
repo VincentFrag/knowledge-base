@@ -112,10 +112,57 @@
 }
 
 /* Calculateur PRA */
-#kb-pra-calc .kbc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .8rem; }
-#kb-pra-calc label { display: flex; flex-direction: column; font-size: .75rem; gap: .25rem; }
-#kb-pra-calc input, #kb-pra-calc select { font: inherit; padding: .3rem .4rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: .2rem; background: var(--md-default-bg-color); color: var(--md-default-fg-color); width: 100%; box-sizing: border-box; }
-#kb-pra-calc .kbc-table { display: block; overflow-x: auto; border-collapse: collapse; font-size: .75rem; margin: .6rem 0; }
-#kb-pra-calc .kbc-table th, #kb-pra-calc .kbc-table td { padding: .35rem .5rem; border-bottom: 1px solid var(--md-default-fg-color--lightest); text-align: left; }
-#kb-pra-calc #kbc-services input { min-width: 5rem; }
-#kb-pra-calc button:not(.md-button) { background: none; border: 0; cursor: pointer; color: var(--md-default-fg-color--light); }
+.kbc-app { --kbc-ok: #2e7d32; --kbc-ok-bg: rgba(46,125,50,.12); --kbc-ko: #c62828; --kbc-ko-bg: rgba(198,40,40,.12); --kbc-warn: #b26a00; --kbc-warn-bg: rgba(237,108,2,.14); }
+[data-md-color-scheme="slate"] .kbc-app { --kbc-ok: #81c784; --kbc-ko: #ef9a9a; --kbc-warn: #ffb74d; }
+.kbc-app .kbc-card { border: 1px solid var(--md-default-fg-color--lightest); border-radius: .6rem; padding: 1rem 1.1rem; margin: 0 0 1rem; background: var(--md-default-bg-color); box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+.kbc-app .kbc-card > header, .kbc-app .kbc-card > summary { display: flex; gap: .8rem; align-items: center; margin-bottom: .8rem; cursor: default; list-style: none; }
+.kbc-app details.kbc-card > summary { cursor: pointer; }
+.kbc-app details.kbc-card > summary::-webkit-details-marker { display: none; }
+.kbc-app details.kbc-card > summary::after { content: "▾"; margin-left: auto; color: var(--md-default-fg-color--light); transition: transform .2s; }
+.kbc-app details.kbc-card:not([open]) > summary { margin-bottom: 0; }
+.kbc-app details.kbc-card:not([open]) > summary::after { transform: rotate(-90deg); }
+.kbc-app h3 { margin: 0; font-size: .9rem; }
+.kbc-app header p, .kbc-app summary p { margin: .1rem 0 0; font-size: .7rem; color: var(--md-default-fg-color--light); }
+.kbc-app h4 { margin: .6rem 0 .5rem; font-size: .65rem; text-transform: uppercase; letter-spacing: .05em; color: var(--md-default-fg-color--light); }
+.kbc-app .kbc-step { flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .8rem; background: var(--md-primary-fg-color); color: var(--md-primary-bg-color); }
+.kbc-app .kbc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .7rem 1rem; }
+.kbc-app .kbc-grid-3 { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
+.kbc-app .kbc-field { display: flex; flex-direction: column; gap: .3rem; font-size: .72rem; font-weight: 600; }
+.kbc-app .kbc-field small { display: block; font-weight: 400; color: var(--md-default-fg-color--light); }
+.kbc-app .kbc-off { opacity: .45; }
+.kbc-app .kbc-input { display: flex; align-items: stretch; border: 1px solid var(--md-default-fg-color--lighter); border-radius: .35rem; overflow: hidden; background: var(--md-default-bg-color); transition: border-color .15s, box-shadow .15s; }
+.kbc-app .kbc-input:focus-within, .kbc-app select:focus { border-color: var(--md-accent-fg-color); box-shadow: 0 0 0 3px var(--md-accent-fg-color--transparent); outline: none; }
+.kbc-app .kbc-input input { flex: 1; min-width: 0; border: 0; padding: .45rem .55rem; font: inherit; font-weight: 400; background: transparent; color: var(--md-default-fg-color); outline: none; }
+.kbc-app .kbc-input em { font-style: normal; font-weight: 400; font-size: .68rem; padding: 0 .55rem; display: flex; align-items: center; background: var(--md-default-fg-color--lightest); color: var(--md-default-fg-color--light); white-space: nowrap; }
+.kbc-app select { font: inherit; font-weight: 400; padding: .45rem .5rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: .35rem; background: var(--md-default-bg-color); color: var(--md-default-fg-color); }
+.kbc-app .kbc-scroll { overflow-x: auto; }
+.kbc-app .kbc-table { width: 100%; border-collapse: collapse; font-size: .72rem; }
+.kbc-app .kbc-table th { text-align: left; font-size: .65rem; text-transform: uppercase; letter-spacing: .04em; color: var(--md-default-fg-color--light); padding: .3rem .4rem; border-bottom: 1px solid var(--md-default-fg-color--lighter); }
+.kbc-app .kbc-table td { padding: .35rem .4rem; border-bottom: 1px solid var(--md-default-fg-color--lightest); }
+.kbc-app .kbc-edit td:first-child { min-width: 9rem; }
+.kbc-app .kbc-edit td:not(:first-child):not(:last-child) { width: 6.5rem; min-width: 5.5rem; }
+.kbc-app .kbc-edit td { padding: .3rem .25rem; }
+.kbc-app .kbc-actions { display: flex; gap: 1rem; align-items: center; margin-top: .8rem; flex-wrap: wrap; }
+.kbc-app .kbc-actions .md-button { margin: 0; padding: .35em 1em; font-size: .7rem; }
+.kbc-app .kbc-link, .kbc-app .kbc-del { background: none; border: 0; cursor: pointer; font: inherit; font-size: .7rem; color: var(--md-default-fg-color--light); }
+.kbc-app .kbc-link:hover { color: var(--md-accent-fg-color); text-decoration: underline; }
+.kbc-app .kbc-del { border-radius: 50%; width: 1.6rem; height: 1.6rem; }
+.kbc-app .kbc-del:hover { background: var(--kbc-ko-bg); color: var(--kbc-ko); }
+.kbc-app .kbc-results { border-color: var(--md-primary-fg-color); border-width: 2px; }
+.kbc-app .kbc-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: .7rem; }
+.kbc-app .kbc-tile { border-radius: .5rem; padding: .7rem .8rem; background: var(--md-default-fg-color--lightest); border-left: 4px solid var(--md-primary-fg-color); display: flex; flex-direction: column; gap: .15rem; }
+.kbc-app .kbc-tile.ok { border-left-color: var(--kbc-ok); } .kbc-app .kbc-tile.ko { border-left-color: var(--kbc-ko); } .kbc-app .kbc-tile.warn { border-left-color: var(--kbc-warn); }
+.kbc-app .kbc-tile span { font-size: .65rem; text-transform: uppercase; letter-spacing: .04em; color: var(--md-default-fg-color--light); }
+.kbc-app .kbc-tile strong { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.kbc-app .kbc-tile small { font-size: .65rem; color: var(--md-default-fg-color--light); }
+.kbc-app .kbc-summary { font-size: .72rem; margin: 1rem 0 .4rem; }
+.kbc-app .kbc-pill { display: inline-block; padding: .1rem .55rem; border-radius: 1rem; font-size: .68rem; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.kbc-app .kbc-pill.ok { background: var(--kbc-ok-bg); color: var(--kbc-ok); }
+.kbc-app .kbc-pill.ko { background: var(--kbc-ko-bg); color: var(--kbc-ko); }
+.kbc-app .kbc-pill.warn { background: var(--kbc-warn-bg); color: var(--kbc-warn); }
+.md-typeset .kbc-app details.kbc-card { border: 1px solid var(--md-default-fg-color--lightest); border-radius: .6rem; padding: 1rem 1.1rem; margin: 0 0 1rem; font-size: inherit; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+.md-typeset .kbc-app details.kbc-card > summary { background: none; padding: 0; border: 0; font-weight: 400; }
+.md-typeset .kbc-app details.kbc-card > summary::before { display: none; }
+.md-typeset .kbc-app details.kbc-card > summary::after { position: static; width: auto; height: auto; -webkit-mask-image: none; mask-image: none; background: none; transform: none; }
+.md-typeset .kbc-app details.kbc-card:not([open]) > summary::after { transform: rotate(-90deg); }
+.md-typeset .kbc-app .kbc-tile strong { font-size: 1.15rem; }
