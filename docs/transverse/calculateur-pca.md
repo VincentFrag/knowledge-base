@@ -16,10 +16,7 @@ tags: [transverse, intermediaire, outil, pca, continuite]
 
 <section class="kbc-card">
 <header><span class="kbc-step">1</span><div><h3>Services et solutions de continuité</h3><p>Sans PCA : durée d'un arrêt (ton RTO réel du calculateur PRA). Avec PCA : durée de la bascule automatique ou manuelle.</p></div></header>
-<div class="kbc-scroll"><table class="kbc-table kbc-edit" id="kbc-pca-services">
-<thead><tr><th>Service</th><th>Coût d'1 h d'arrêt</th><th>Pannes par an</th><th>Arrêt sans PCA</th><th>Bascule avec PCA</th><th>Coût de la redondance</th><th></th></tr></thead>
-<tbody></tbody>
-</table></div>
+<div class="kbc-svc-list" id="kbc-pca-services"></div>
 <div class="kbc-actions"><button type="button" class="md-button" id="kbc-pca-add">+ Ajouter un service</button><button type="button" class="kbc-link" id="kbc-pca-reset">Réinitialiser l'exemple</button></div>
 </section>
 
