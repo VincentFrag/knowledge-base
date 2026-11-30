@@ -123,6 +123,63 @@ Temps (heures) = Volume (Go) × 8 / Débit montant (Mbit/s) / 3 600 × 1 000
 
 Si l'incrément ne tient pas dans la fenêtre (ex. 22 h à 6 h), il faut plus de débit, moins de données, ou une copie physique.
 
+## Étape 5 bis : viser le 3-2-1-1-0
+
+La version moderne de la règle ajoute deux exigences, pensées contre les ransomwares :
+
+| Chiffre | Exigence | Comment la remplir | Comment le prouver |
+|---|---|---|---|
+| **3** | 3 copies | Production + PBS local + copie hors site | Inventaire des copies dans le plan |
+| **2** | 2 supports | Disques de `pve01` ≠ PBS/NAS ≠ stockage objet | Schéma d'architecture |
+| **1** | 1 hors site | Stockage objet chez un hébergeur (HDS si données de santé, voir ci-dessous) | Contrat, localisation du datacenter |
+| **1** | 1 copie **hors ligne ou immuable** | Disque USB débranché en rotation, bande, ou stockage objet avec **verrouillage d'objet** (*Object Lock*, mode WORM) et rétention fixée | Paramètre de rétention verrouillé, journal de rotation des disques |
+| **0** | **0 erreur** à la vérification | Tâches de vérification PBS (*verify jobs*) + test de restauration régulier | Rapports de vérification, fiche de test datée |
+
+=== "Proxmox Backup Server"
+
+    ```bash
+    # Vérifier toutes les sauvegardes d'un datastore (à planifier aussi dans Datastore > Verify Jobs)
+    proxmox-backup-manager verify store1
+    # Rétention : 7 quotidiennes, 4 hebdomadaires, 6 mensuelles
+    proxmox-backup-manager prune-job create pj-store1 --store store1 --schedule daily \
+      --keep-daily 7 --keep-weekly 4 --keep-monthly 6
+    ```
+
+=== "Stockage objet (S3, Object Lock)"
+
+    ```bash
+    # Le bucket doit être créé avec le verrouillage d'objet activé
+    aws s3api put-object-lock-configuration --bucket sauvegardes-pra \
+      --endpoint-url https://<endpoint-s3-de-l-hebergeur> \
+      --object-lock-configuration '{"ObjectLockEnabled":"Enabled","Rule":{"DefaultRetention":{"Mode":"COMPLIANCE","Days":30}}}'
+    ```
+
+!!! warning "Immuable ≠ éternel"
+    En mode *COMPLIANCE*, personne (pas même l'admin) ne peut supprimer un objet avant la fin de sa rétention : tu paies donc ce stockage au moins pendant cette durée. Choisis une rétention courte (14 à 30 jours) pour la copie immuable.
+
+## Étape 5 ter : copie hors site pour des données de santé (HDS)
+
+En France, des données de santé à caractère personnel ne peuvent être confiées à un tiers (y compris pour une **sauvegarde externalisée**) qu'à un **hébergeur certifié HDS**.
+
+| À vérifier | Pourquoi | Où |
+|---|---|---|
+| Certificat couvrant l'**activité 6 : sauvegarde externalisée** | Un hébergeur peut être HDS pour l'hébergement de machines mais pas pour la sauvegarde | Liste officielle de l'ANS (activités par hébergeur) |
+| **Contrat HDS** signé (conditions spécifiques santé) | Obligatoire, l'offre « grand public » ne suffit pas | Service commercial de l'hébergeur |
+| Données stockées dans l'**EEE** | Exigence du référentiel HDS v2 | Contrat, choix de la région |
+| **Chiffrement côté client** (clé gardée en interne) | Défense en profondeur, l'hébergeur ne lit pas les données | Chiffrement PBS, restic, rclone crypt |
+
+Méthode d'estimation du coût annuel :
+
+```
+Coût annuel = (stockage To × prix/To/mois × 12)
+            + frais fixes HDS (support/contrat minimum × 12)
+            + 1 restauration complète par an (volume × prix de sortie, test PRA)
+```
+
+Ordres de grandeur relevés en 2026 (stockage objet, HT, **à vérifier sur les grilles officielles**) : 14 à 20 €/To/mois pour le stockage, sortie de données de 0 à ~75 €/To selon l'hébergeur, et chez plusieurs hébergeurs un **support professionnel obligatoire** pour le contrat HDS (de l'ordre de 250 € HT/mois minimum). Pour un petit volume, c'est ce forfait, pas les To, qui fait le prix.
+
+Exemple fil rouge : 1,2 To × 15 € × 12 ≈ 216 € + support 250 € × 12 = 3 000 € → **≈ 3 200 € HT/an**. À comparer au coût d'une journée d'arrêt de l'activité (étape 2).
+
 ## Étape 6 : estimer le temps de restauration (RTO réel)
 
 ```
@@ -186,7 +243,8 @@ Restaure une VM sur un ID libre, sans toucher la production, et **chronomètre**
 
 - [ ] Chaque service a un RPO et un RTO **validés par le métier**
 - [ ] La fréquence des sauvegardes respecte chaque RPO
-- [ ] 3 copies, 2 supports, 1 hors site (et idéalement 1 hors ligne/immuable)
+- [ ] 3-2-1-1-0 : 3 copies, 2 supports, 1 hors site, 1 hors ligne ou immuable, 0 erreur aux vérifications
+- [ ] Données de santé : hébergeur certifié HDS pour la sauvegarde externalisée, contrat signé, stockage dans l'EEE
 - [ ] Le stockage prévu couvre la rétention + 30 % de marge
 - [ ] L'incrément quotidien tient dans la fenêtre de sauvegarde
 - [ ] Une restauration a été **testée et chronométrée**, le RTO mesuré est ≤ RTO demandé
@@ -213,4 +271,8 @@ Restaure une VM sur un ID libre, sans toucher la production, et **chronomètre**
     - [SGDSN : Guide pour réaliser un PCA](https://www.sgdsn.gouv.fr/publications/guide-pour-realiser-un-plan-de-continuite-dactivite)
     - [Proxmox VE : sauvegarde et restauration (vzdump, qmrestore)](https://pve.proxmox.com/pve-docs/chapter-vzdump.html)
     - [Proxmox Backup Server : documentation](https://pbs.proxmox.com/docs/)
+    - [ANS : Hébergement de données de santé (HDS)](https://esante.gouv.fr/produits-services/cybersecurite/hds) et [liste des hébergeurs certifiés](https://esante.gouv.fr/offres-services/hds/liste-des-hebergeurs-certifies)
+    - [Proxmox Backup Server : vérification et élagage (prune)](https://pbs.proxmox.com/docs/maintenance.html)
+    - [AWS : S3 Object Lock](https://docs.aws.amazon.com/fr_fr/AmazonS3/latest/userguide/object-lock.html) (API reprise par la plupart des stockages objet compatibles S3)
+    - *Prix : relevés dans des comparatifs publiés en 2026 ([Leviia](https://www.leviia.com/blog/comparatif-stockage-objet-s3/), fournisseur lui-même, et [bob-le-developpeur.com](https://www.bob-le-developpeur.com/blog/comparatif-hebergeurs-hds-france)), pas sur les grilles officielles : ordres de grandeur uniquement.*
     - [Microsoft : wbadmin start recovery](https://learn.microsoft.com/fr-fr/windows-server/administration/windows-commands/wbadmin-start-recovery)

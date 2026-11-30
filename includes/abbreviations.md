@@ -101,3 +101,6 @@
 *[BIA]: Business Impact Analysis : analyse de l'impact d'un arrêt
 *[DMIA]: Durée maximale d'interruption admissible (équivalent du RTO)
 *[PDMA]: Perte de données maximale admissible (équivalent du RPO)
+*[HDS]: Hébergeur de données de santé : certification obligatoire pour héberger des données de santé en France
+*[WORM]: Write Once Read Many : donnée écrite une fois, impossible à modifier ou supprimer
+*[EEE]: Espace économique européen
