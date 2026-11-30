@@ -104,3 +104,4 @@
 *[HDS]: Hébergeur de données de santé : certification obligatoire pour héberger des données de santé en France
 *[WORM]: Write Once Read Many : donnée écrite une fois, impossible à modifier ou supprimer
 *[EEE]: Espace économique européen
+*[ZFS]: Système de fichiers avec RAID intégré (mirror, RAIDZ), sommes de contrôle et snapshots

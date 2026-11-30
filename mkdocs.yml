@@ -40,6 +40,7 @@ theme:
 extra_javascript:
   - javascripts/calculateur-pra.js?v=20261130
   - javascripts/calculateur-pca.js?v=20261130
+  - javascripts/calculateur-raid.js?v=20261130
 
 extra_css:
   - stylesheets/extra.css?v=20261130
@@ -132,6 +133,10 @@ nav:
       - Partage de fichiers NFS:
           - "Comprendre": systeme/concept-nfs.md
           - "Mettre en pratique": systeme/tuto-partage-nfs.md
+      - Stockage et RAID:
+          - "Comprendre": systeme/concept-raid.md
+          - "Mettre en pratique": systeme/tuto-creer-raid.md
+          - "Quel RAID choisir ?": systeme/calculateur-raid.md
       - S'entraîner:
           - "TP : infra PME sur Proxmox": systeme/tp-infra-pme-proxmox.md
           - "TP : load balancer, NFS et AD": systeme/tp-load-balancer-haproxy-nfs.md
