@@ -162,6 +162,9 @@ tags: [référence, glossaire, vocabulaire]
 
 ## H
 
+**HDS** (*Hébergeur de données de santé*) · 🔒
+: Certification française obligatoire pour héberger des données de santé, y compris en sauvegarde externalisée. :material-arrow-right: [Plan PRA/PCA](../transverse/tuto-plan-sauvegarde-pra.md)
+
 **Haute disponibilité** (*HA*) · 📦
 : Organisation qui garde un service en marche même si un serveur tombe (redondance, bascule automatique).
 

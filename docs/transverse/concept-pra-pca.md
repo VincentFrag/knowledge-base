@@ -56,7 +56,7 @@ On ne protège pas tout pareil : c'est ce qui rend le plan **finançable**.
 - **Justifier un budget** : « une heure d'arrêt coûte X €, la redondance coûte Y € par an ».
 - **Choisir** entre simple sauvegarde, réplication ou cluster, service par service.
 - **Savoir quoi restaurer en premier** le jour J (souvent : réseau → annuaire/DNS → fichiers → applications).
-- Répondre à une **obligation** : assurances, clients, RGPD (disponibilité des données personnelles), NIS 2 pour certaines entités.
+- Répondre à une **obligation** : assurances, clients, RGPD (disponibilité des données personnelles), NIS 2 pour certaines entités, et **HDS** si l'entreprise externalise des données de santé (y compris leurs sauvegardes).
 
 !!! warning "Pièges fréquents"
     - **Fixer le RPO/RTO soi-même** : c'est au **métier** de dire ce qu'il accepte de perdre ; l'informaticien chiffre ce que ça coûte.
