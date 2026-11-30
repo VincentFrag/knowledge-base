@@ -38,11 +38,11 @@ theme:
     - toc.follow
 
 extra_javascript:
-  - javascripts/calculateur-pra.js
-  - javascripts/calculateur-pca.js
+  - javascripts/calculateur-pra.js?v=20261130
+  - javascripts/calculateur-pca.js?v=20261130
 
 extra_css:
-  - stylesheets/extra.css
+  - stylesheets/extra.css?v=20261130
 
 plugins:
   - search:
