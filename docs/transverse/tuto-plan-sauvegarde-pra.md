@@ -17,6 +17,9 @@ tags: [transverse, intermediaire, tuto, sauvegarde, pra, pca]
 - 🧠 [PRA et PCA](concept-pra-pca.md)
 - Un tableur (Excel, LibreOffice Calc) pour reprendre les calculs
 
+!!! tip "Gagner du temps"
+    Le **[calculateur PRA](calculateur-pra.md)** fait tous les calculs de ce tuto à partir de tes chiffres.
+
 Exemple fil rouge : une PME de 25 postes avec `srv-dc01` (AD/DNS), `srv-files01` (fichiers), `srv-web01`/`srv-web02` derrière `srv-lb01`, le tout sur `pve01`.
 
 ## Étape 1 : inventorier ce qui doit être protégé
