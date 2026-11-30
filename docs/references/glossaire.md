@@ -48,6 +48,9 @@ tags: [référence, glossaire, vocabulaire]
 
 ## B
 
+**BIA** (*Business Impact Analysis*) · 💾
+: Analyse d'impact : ce que coûte l'arrêt de chaque service, pour fixer RPO et RTO. :material-arrow-right: [PRA et PCA](../transverse/concept-pra-pca.md)
+
 **Bail DHCP** (*lease*) · 🌐
 : Durée pendant laquelle une adresse IP est prêtée à un poste par le serveur DHCP. :material-arrow-right: [DHCP et DNS](../reseau/concept-dhcp-dns.md)
 
@@ -158,6 +161,9 @@ tags: [référence, glossaire, vocabulaire]
 : Ensemble de comptes auxquels on donne les mêmes droits d'un coup. :material-arrow-right: [Permissions Linux](../systeme/concept-permissions-linux.md)
 
 ## H
+
+**HDS** (*Hébergeur de données de santé*) · 🔒
+: Certification française obligatoire pour héberger des données de santé, y compris en sauvegarde externalisée. :material-arrow-right: [Plan PRA/PCA](../transverse/tuto-plan-sauvegarde-pra.md)
 
 **Haute disponibilité** (*HA*) · 📦
 : Organisation qui garde un service en marche même si un serveur tombe (redondance, bascule automatique).
@@ -303,6 +309,9 @@ tags: [référence, glossaire, vocabulaire]
 : Dossier de l'Active Directory pour ranger comptes et ordinateurs et leur appliquer des GPO. :material-arrow-right: [Active Directory](../systeme/concept-active-directory.md)
 
 ## P
+
+**PCA / PRA** · 💾
+: PCA = plan de continuité d'activité (continuer pendant un incident). PRA = plan de reprise d'activité (redémarrer après un sinistre). :material-arrow-right: [PRA et PCA](../transverse/concept-pra-pca.md)
 
 **Paquet / trame** · 🌐
 : Unités de données : la **trame** circule en couche 2 (adresses MAC), le **paquet** en couche 3 (adresses IP).
