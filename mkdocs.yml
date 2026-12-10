@@ -45,6 +45,10 @@ extra_javascript:
 extra_css:
   - stylesheets/extra.css?v=20261130
 
+# Politique de sécurité du navigateur (CSP) ajoutée à chaque page, voir hooks/csp.py
+hooks:
+  - hooks/csp.py
+
 plugins:
   - search:
       lang: fr
